@@ -12,6 +12,13 @@ The pack system is not robust enough and is missing some features.
 
   * [Intended workflow for local Pack development](https://github.com/SWI-Prolog/swipl-devel/issues/94)
   * [What does option `interactive/1` of `pack_install/2` do exactly?](http://eu.swi-prolog.org/pldoc/doc_for?object=pack_install/2)
+  * Describe best practices for Pack directory structure.  Current Packs already use some de-facto patterns.  Categories of files that may occur in a Pack and that may be treated specially:
+    * Documentation
+    * Examples
+    * Initialization scripts
+    * Legacy code
+    * Tests (e.g., `pack_run_tests/1` may run these using plunit)
+    * Web resources
 
 ### Debug tools
 
