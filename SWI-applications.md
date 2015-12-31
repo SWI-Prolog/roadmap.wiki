@@ -12,5 +12,6 @@ Low-hanging fruit would be to make some existing application available through S
   * [ClioPatria](http://cliopatria.swi-prolog.org/home)
   * [GUPU](https://www.complang.tuwien.ac.at/ulrich/gupu/)
   * [LOD Laundromat](http://lodlaundromat.org/)
+  * [OpenEASE robotics programming and learning environment](http://www.open-ease.org/getting-started/)
   * SQL server emulator
   * [SWISH](http://swish.swi-prolog.org/)
