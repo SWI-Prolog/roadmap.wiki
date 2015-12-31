@@ -3,12 +3,10 @@ The pack system is not robust enough and is missing some features.
 ### Features
 
   * `pack_upgrade/1` should recursively upgrade Pack dependencies.
-  * Improved Pack validation through code analysis, assessing conflicts, security risks and conformance to standards.  Low-hanging fruit may be to copy what the ClioPatria package manager currently does.
-
-Validation may include:
-* Missing meta declarations.
-* Non-module files.
-* Undefined predicates (`list_undefined/1`).
+  * Improved Pack validation through code analysis, assessing conflicts, security risks and conformance to standards.  Low-hanging fruit may be to copy what the ClioPatria package manager currently does.  Validation may include:
+    * Missing meta declarations.
+    * Non-module files.
+    * Undefined predicates (`list_undefined/1`).
 
 ### Documentation
 
