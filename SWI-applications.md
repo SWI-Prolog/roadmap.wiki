@@ -11,4 +11,5 @@ Low-hanging fruit would be to make some existing application available through S
 
   * [ClioPatria](http://cliopatria.swi-prolog.org/home)
   * [LOD Laundromat](http://lodlaundromat.org/)
+  * SQL server emulator
   * [SWISH](http://swish.swi-prolog.org/)
