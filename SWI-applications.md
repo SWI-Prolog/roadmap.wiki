@@ -10,6 +10,7 @@ Low-hanging fruit would be to make some existing application available through S
 # 2. KILLER applications
 
   * [ClioPatria](http://cliopatria.swi-prolog.org/home)
+  * [GUPU](https://www.complang.tuwien.ac.at/ulrich/gupu/)
   * [LOD Laundromat](http://lodlaundromat.org/)
   * SQL server emulator
   * [SWISH](http://swish.swi-prolog.org/)
