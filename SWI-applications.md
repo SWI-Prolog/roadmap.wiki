@@ -4,7 +4,7 @@ Annie has made the point that we need (1) COOL applications that are simple enou
 
 Low-hanging fruit would be to make some existing application available through SWISH.
 
-Candidate applications:
+Candidate COOL applications:
   * [Expert system tutorial](http://www.amzi.com/ExpertSystemsInProlog/xsiptop.php) from *Expert Systems in Prolog* by Dennis Merritt. 
   * [Nani search](http://www.amzi.com/AdventureInProlog/appendix.php)
 
@@ -20,7 +20,7 @@ Thus eliminating:
   * Projects that do use technology unique to (SWI-)Prolog.
   * Projects that already have a viable alternative (i.e., the "Yet Another X"-category).
 
-Candidate applications:
+Candidate KILLER applications:
   * [ClioPatria](http://cliopatria.swi-prolog.org/home)
   * [GUPU](https://www.complang.tuwien.ac.at/ulrich/gupu/)
   * [LOD Laundromat](http://lodlaundromat.org/)
