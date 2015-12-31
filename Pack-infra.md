@@ -12,6 +12,14 @@ The pack system is not robust enough and is missing some features.
 
   * [Intended workflow for local Pack development](https://github.com/SWI-Prolog/swipl-devel/issues/94)
   * [What does option `interactive/1` of `pack_install/2` do exactly?](http://eu.swi-prolog.org/pldoc/doc_for?object=pack_install/2)
+  * Unify nomenclature in documentation and on Web site.
+    * The following nomenclature is currently used:
+      * "Packs" to denote community extensions.
+      * "Packages" for libraries that are included in the SWI sources but that can be left out during compilation from sources.
+      * "Add-ons" to denote community extensions.
+    * Suggestion:
+      * Replace all mentions of "Add-ons" with "Packs".
+      * Come up with a new term for "Packages".
   * Describe best practices for Pack directory structure.  Current Packs already use some de-facto patterns.  Categories of files that may occur in a Pack and that may be treated specially:
     * Documentation
     * Examples
