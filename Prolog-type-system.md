@@ -87,4 +87,15 @@
 
 I'm not sure whether automated mode line processors can figure this out.
 
-http://swi-prolog.996271.n3.nabble.com/pldoc-how-to-specify-predicates-with-arguments-unbound-td15014.html
+## Sometimes an argument needs more than one instantiation pattern
+
+In the following example by Kuniaki Mukai the arguments should be unbound at call-time (`--`) and is not altered (`@`):
+
+```prolog
+foo(X, Y) :-  (random(3) =:= 2, X==Y;  true).
+
+A possible solution is to use `@X:var`.
+
+# References
+
+  - http://swi-prolog.996271.n3.nabble.com/pldoc-how-to-specify-predicates-with-arguments-unbound-td15014.html
