@@ -93,6 +93,7 @@ In the following example by Kuniaki Mukai the arguments should be unbound at cal
 
 ```prolog
 foo(X, Y) :-  (random(3) =:= 2, X==Y;  true).
+```
 
 A possible solution is to use `@X:var`.
 
