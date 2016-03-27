@@ -13,7 +13,8 @@
 
 ## Instantiation patterns
 
-  - `++` Argument is ground at call-time.
+  - `++` Argument is bound to an instance of the indicated type at call-time.
+    - E.g., `sort(++, -)` in case partial lists cannot be sorted.
   - `+` Argument is instantiated at call-time to a term that satisfies the type.
     - This does not imply that the argument is ground, e.g., the term `[_]` is a list although its only member is unbound.
     - `X` is a generalization of at least one instance of the type.  If the term is `any` then `X` can also be a variable.
