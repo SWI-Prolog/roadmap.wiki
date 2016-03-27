@@ -28,4 +28,10 @@
   - `nondet` No constraints on the number of times the predicate succeeds and whether or not it leaves choice-points on the last success.
   - `multi` As `nondet`, but succeeds at least one time. 
 
+# Why mode lines cannot be used for automated typechecking today
+
+## Human-readable abbreviations
+
+`?X` is often used to denote "either `-X` or `+X`", as such abbreviating 2^N mode lines (where N is the number of `?X` arguments).  For instance `atom_concat(?,?,?)` abbreviates 8 mode lines.  The problem is that only 7 out of these implicit 8 mode lines are correct.  ATM an automated processor cannot figure this human convention out.
+
 http://swi-prolog.996271.n3.nabble.com/pldoc-how-to-specify-predicates-with-arguments-unbound-td15014.html
