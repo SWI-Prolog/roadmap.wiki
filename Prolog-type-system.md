@@ -99,5 +99,5 @@ A possible solution is to use `@X:var`.
 
 # References
 
-  - [http://www.swi-prolog.org/pack/list?p=mavis](Mavis pack)
-  - http://swi-prolog.996271.n3.nabble.com/pldoc-how-to-specify-predicates-with-arguments-unbound-td15014.html
+  - [Mavis pack](http://www.swi-prolog.org/pack/list?p=mavis)
+  - [http://swi-prolog.996271.n3.nabble.com/pldoc-how-to-specify-predicates-with-arguments-unbound-td15014.html](Discussion on `++` and `--`)
