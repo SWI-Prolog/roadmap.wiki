@@ -9,8 +9,41 @@
   - **Steadfast** A predicate is steadfast if call-time instantiation of output arguments (i.e., ones marked with instantiation pattern `-`) does not change the semantics of the goal.
 
 ## Type
+  - `any`
+    - `nonvar`
+      - `atomic`
+        - `atom`
+          - `oneof/1` where are is a list of atoms
+        - `number`
+          - `float`
+          - `integer`
+            - `between/2` where arg1 is `or([integer,oneof([minf])])` and arg2 is `or([integer,oneof([inf])])`
+          - `rational`
+        - `string`
+      - `blob`
+        - `stream`
+      - `compound`
+        - `acyclic`
+        - `callable`
+        - `cyclic`
+        - `dict`
+        - `list_or_partial_list/1` where arg is a type
+          - `list/1` where are is a type
+    - `var`
+  - `or/1` where arg is a list of types
 
-  - 
+## Abbreviations and synonyms
+
+  - `Xs` for `list(X)`
+    - E.g., `chars` for `list(char)`
+  - `boolean` for `oneof([false,true])`
+  - `encoding` for `oneof([utf8,...])`
+  - `constant` for `atomic`
+  - `negative_integer` for `between(minf,-1)`
+  - `nonneg` for `between(0,inf)`
+  - `positive_integer` for `between(1,inf)`
+  - `symbol` for `atom`
+  - `text` for `or([atom,chars,codes,string])`
 
 ## Instantiation patterns
 
