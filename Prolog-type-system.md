@@ -100,4 +100,4 @@ A possible solution is to use `@X:var`.
 # References
 
   - [Mavis pack](http://www.swi-prolog.org/pack/list?p=mavis)
-  - [http://swi-prolog.996271.n3.nabble.com/pldoc-how-to-specify-predicates-with-arguments-unbound-td15014.html](Discussion on `++` and `--`)
+  - [Discussion on `++` and `--`](http://swi-prolog.996271.n3.nabble.com/pldoc-how-to-specify-predicates-with-arguments-unbound-td15014.html)
