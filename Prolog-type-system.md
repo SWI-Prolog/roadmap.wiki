@@ -2,7 +2,8 @@
 
 ## Definitions
 
-  - **Generalization** todo
+  - **Bound** Argument `X` is bound if *todo*.
+  - **Generalization** Term `X` is a generalization of term `Y` if *todo*.
   - **Ground** An argument is ground if it does not contain variables.
   - **Partial term** A synonym of non-ground term?
   - **Steadfast** A predicate is steadfast if call-time instantiation of output arguments (i.e., ones marked with instantiation pattern `-`) does not change the semantics of the goal.
@@ -13,11 +14,11 @@
 
 ## Instantiation patterns
 
-  - `++` Argument is bound to an instance of the indicated type at call-time.
+  - `++` Argument is bound to an instance of the indicated type at call-time and is ground.
     - E.g., `sort(++, -)` in case partial lists cannot be sorted.
-  - `+` Argument is instantiated at call-time to a term that satisfies the type.
-    - This does not imply that the argument is ground, e.g., the term `[_]` is a list although its only member is unbound.
-    - `X` is a generalization of at least one instance of the type.  If the term is `any` then `X` can also be a variable.
+  - `+` Argument is bound to an instance of the indicated type at call-time but need not be ground.
+    - E.g., mode line `foo(+X:list)` allows `foo([_])`.
+    - E.g., mode line `foo(+X:any)` allows `foo(_)`.
     - Some people call such an argument "input".
   - `-` Argument may be bound or unbound at call-time.
     - If the argument is unbound at call-time, the predicate behaves as if the argument is unbound and is then unified with that term after the goal succeeds.  E.g., the goal `findall(X, Goal, [T])` is good style and equivalent to `findall(X, Goal, Xs), Xs = [T]`.  (The ISO standard dictates that `findall(X, Goal, 1)` raises a type_error exception, breaking this semantic relation. SWI-Prolog does not follow the standard here.)
