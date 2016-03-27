@@ -17,7 +17,7 @@
         - `number`
           - `float`
           - `integer`
-            - `between/2` where arg1 is `or([integer,oneof([minf])])` and arg2 is `or([integer,oneof([inf])])`
+            - `between/2` where arg1 is `or([number,oneof([minf])])` and arg2 is `or([number,oneof([inf])])`
           - `rational`
         - `string`
       - `blob`
