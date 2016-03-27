@@ -12,7 +12,10 @@
   - `+` Argument is instantiated at call-time to a term that satisfies the type.
     - This does not imply that the argument is ground, e.g., the term `[_]` is a list although its only member is unbound.
     - Some people call such an argument "input".
-  - `-` Argument may be bound or unbound at call-time.  In the latter case, the predicate behaves as if the argument was unbound, and then unified with that term after the goal succeeds.  For example, the goal `findall(X, Goal, [T])` is good style and equivalent to `findall(X, Goal, Xs), Xs = [T]`.  (The ISO standard dictates that `findall(X, Goal, 1)` raises a type_error exception, breaking this semantic relation. SWI-Prolog does not follow the standard here.)  Determinism declarations assume that the argument is a free variable at call-time.  For the case where the argument is bound or involved in constraints, `det` effectively becomes `semidet` and `multi` effectively becomes `nondet`.  Some people call such an argument "output".
+  - `-` Argument may be bound or unbound at call-time.
+    - If the argument is unbound at call-time, the predicate behaves as if the argument is unbound and is then unified with that term after the goal succeeds.  E.g., the goal `findall(X, Goal, [T])` is good style and equivalent to `findall(X, Goal, Xs), Xs = [T]`.  (The ISO standard dictates that `findall(X, Goal, 1)` raises a type_error exception, breaking this semantic relation. SWI-Prolog does not follow the standard here.)
+    - Determinism declarations assume that the argument is a free variable at call-time.  For the case where the argument is bound or involved in constraints, `det` effectively becomes `semidet` and `multi` effectively becomes `nondet`.
+    - Some people call such an argument "output".
   - `--` Argument is unbound at call-time.
     - Used for output arguments that cannot be predicted by the caller, such as predicates that return a handle to a newly created object (e.g., `open/3` creates a stream and returns a stream handle).
     - Used by predicates for which steadfast behavior of mode `-` cannot be guaranteed.
@@ -34,6 +37,13 @@
 
 ## Human-readable abbreviations
 
-`?X` is often used to denote "either `-X` or `+X`", as such abbreviating 2^N mode lines (where N is the number of `?X` arguments).  For instance `atom_concat(?,?,?)` abbreviates 8 mode lines.  The problem is that only 7 out of these implicit 8 mode lines are correct.  ATM an automated processor cannot figure this human convention out.
+`?X` is often used to denote "either `-X` or `+X`", as such abbreviating 2^N mode lines (where N is the number of `?X` arguments).  For instance `atom_concat(?,?,?)` abbreviates 8 mode lines.  The problem is that only 7 out of these implicit 8 mode lines are correct.  ATM an automated mode line processor cannot figure this human convention out.
+
+## Call-time modification of modes
+
+  - If `foo(-)` is `det` then `X = bar, foo(X)` is `semidet`.
+  - If `foo(-)` is `multi` then `X = bar, foo(X)` is `nondet`.
+
+I'm not sure whether automated mode line processors can figure this out.
 
 http://swi-prolog.996271.n3.nabble.com/pldoc-how-to-specify-predicates-with-arguments-unbound-td15014.html
