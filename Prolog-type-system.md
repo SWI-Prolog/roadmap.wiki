@@ -16,7 +16,8 @@
     - Used by predicates for which steadfast behavior of mode `-` cannot be guaranteed.
   - `?` Argument is bound to a partial term of the indicated type at call-time.  Note that a variable is a partial term for any type.
   - `:` Argument is a meta-argument.  Implies `+`.
-  - `@` Argument will not be further instantiated than it is at call-time.  Typically used for type tests.
+  - `@` Argument will not be further instantiated than it is at call-time.
+    - Used for arguments that only need to be observed but not altered, such as type tests.
   - `!` Argument contains a mutable structure that may be modified using `setarg/3` or `nb_setarg/3`.
 
 ## Modes
