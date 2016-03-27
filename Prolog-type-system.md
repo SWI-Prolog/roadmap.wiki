@@ -1,15 +1,27 @@
 # The current situation
 
+## Definitions
+
+  - *Ground* An argument is ground if it does not contain variables.
+  - *Partial term* A synonym of non-ground term?
+
 ## Instantiation patterns
 
-  - `++` Argument is ground at call-time, i.e., the argument does not contain a variable anywhere.
-  - `+` Argument is fully instantiated at call-time, to a term that satisfies the type. This is not necessarily ground, e.g., the term [_] is a list, although its only member is unbound.
-  - `-` Argument is an output argument. It may be unbound at call-time, or it may be bound to a term. In the latter case, the predicate behaves as if the argument was unbound, and then unified with that term after the goal succeeds. For example, the goal findall(X, Goal, [T]) is good style and equivalent to findall(X, Goal, Xs), Xs = [T]3 Determinism declarations assume that the argument is a free variable at call-time. For the case where the argument is bound or involved in constraints, det effectively becomes semidet, and multi effectively becomes nondet.
-  - `--` Argument is unbound at call-time. Typically used by predicates that create `something' and return a handle to the created object, such as open/3 which creates a stream.
-  - `?` Argument is bound to a partial term of the indicated type at call-time. Note that a variable is a partial term for any type.
-  - `:` Argument is a meta-argument. Implies +.
-  - `@` Argument will not be further instantiated than it is at call-time. Typically used for type tests.
+  - `++` Argument is ground at call-time.
+  - `+` Argument is fully instantiated at call-time, to a term that satisfies the type. This is not necessarily ground, e.g., the term `[_]` is a list, although its only member is unbound.
+  - `-` Argument is an output argument.  It may be unbound at call-time, or it may be bound to a term.  In the latter case, the predicate behaves as if the argument was unbound, and then unified with that term after the goal succeeds.  For example, the goal `findall(X, Goal, [T])` is good style and equivalent to `findall(X, Goal, Xs), Xs = [T]`.  (The ISO standard dictates that `findall(X, Goal, 1)` raises a type_error exception, breaking this semantic relation. SWI-Prolog does not follow the standard here.)  Determinism declarations assume that the argument is a free variable at call-time.  For the case where the argument is bound or involved in constraints, `det` effectively becomes `semidet` and `multi` effectively becomes `nondet`.
+  - `--` Argument is unbound at call-time.  Typically used by predicates that return a handle to a created object, e.g. `open/3` which creates a stream.
+  - `?` Argument is bound to a partial term of the indicated type at call-time.  Note that a variable is a partial term for any type.
+  - `:` Argument is a meta-argument.  Implies `+`.
+  - `@` Argument will not be further instantiated than it is at call-time.  Typically used for type tests.
   - `!` Argument contains a mutable structure that may be modified using `setarg/3` or `nb_setarg/3`.
 
+## Modes
+
+  - `det` Succeeds exactly once without a choice point
+  - `semidet` Fails or Succeeds exactly once without a choice-point
+  - `failure` Always fails
+  - `nondet` No constraints on the number of times the predicate succeeds and whether or not it leaves choice-points on the last success.
+  - `multi` As `nondet`, but succeeds at least one time. 
 
 http://swi-prolog.996271.n3.nabble.com/pldoc-how-to-specify-predicates-with-arguments-unbound-td15014.html
