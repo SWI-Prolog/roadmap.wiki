@@ -4,7 +4,7 @@
 https://hub.docker.com/u/swipl/, currently owned by Jan Wielemaker and Michael Hendricks.  The aim is
 to collect relevant docker images there.  The question is how to organise that?
 
-Michael has created `mndrix/swipl` on docker.com, which contains a complete default build of swipl-devel.git, updated after every release.  This is a nice basis is now moved to [swipl/swipl](https://hub.docker.com/r/swipl/swipl/) with the following modifications:
+Michael has created `mndrix/swipl` on docker.com, which contains a complete default build of swipl-devel.git, updated after every release.  This is a nice basis and is now moved to [swipl/swipl](https://hub.docker.com/r/swipl/swipl/) with the following modifications:
 
   - Added `db`, `odbc` and `space` packages
   - Do not version the SWI-Prolog installation directory
