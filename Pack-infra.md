@@ -37,5 +37,10 @@ The pack system is not robust enough and is missing some features.
   * [Pack infra should not depend on one single server but should try a list of fallback options](https://github.com/SWI-Prolog/swipl-devel/issues/66)
   * [MacOS-specific bug?](https://github.com/SWI-Prolog/swipl-devel/issues/32)
 
+### Authorship
+
+  * currently nothing proves an author's identity. In the event of a name collision, last uploaded wins.
+Signing the pack could allow some assurance one was installing the 'real' pack.  Sally makes pack foo. She publishes with a new pack_publish predicate that takes a secret key. Once a repository knows about foo, it won't update unless the same key was used to sign the pack, and pack_install won't reinstall known packs with mismatched keys.
+
 ### Code cleanup
   * [More code reuse between `pack_install/[1,2]`](https://github.com/SWI-Prolog/swipl-devel/issues/45)
